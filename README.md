@@ -1,0 +1,1 @@
+En esta aplicación podrás escribir tus dudas acerca de los cursos que estás tomando y recibir respuestas por parte de tus profesores o compañeros de trabajo. Se agragaran nuevas funcionalidades y un front end en el futuro.
