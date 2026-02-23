@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import java.net.URI;
+import java.util.Optional;
 
 @RestController
 
@@ -66,6 +67,36 @@ public class ControllerTopico {
         //.orElseTrow(() -> new EntityNotFoundException("Tópico no encontrado"));
         return ResponseEntity.ok(new DatosListadoTema(topico));
     }
+
+    @PutMapping("/{id}") // Agregamos el path variable en el mapping
+    @Transactional
+    public ResponseEntity actualizarTopico(@PathVariable Long id, @RequestBody @Valid DatosActualizarTopico datos) {
+        // 1. Usamos findById que devuelve un Optional<Topico>
+        Optional<Topico> topicoOptional = topicoRepository.findById(id);
+        // 2. Integramos la verificación isPresent()
+        if (topicoOptional.isPresent()) {
+            Topico topico = topicoOptional.get();
+            // 3. Actualizamos los datos
+            topico.actualizarTopico(datos);
+            // 4. Retornamos la respuesta con el DTO (Cambiamos void por ResponseEntity)
+            return ResponseEntity.ok(new DatosListadoTema(topico));
+        }
+        // 5. Manejo en caso de que no exista
+        return ResponseEntity.notFound().build();
+    }
+
+    @DeleteMapping ("/{id}")
+    @Transactional
+
+    public ResponseEntity borrarTopico(@PathVariable Long id){
+        Optional<Topico> topicoOptional = topicoRepository.findById(id);
+        if (topicoOptional.isPresent()) {
+            topicoRepository.deleteById(id);
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.notFound().build();
+    }
+
 
     /*{
     Topico topico = topicoRepository.getReferenceById(id);

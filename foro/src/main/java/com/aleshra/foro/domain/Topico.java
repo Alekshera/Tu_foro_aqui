@@ -43,10 +43,33 @@ public class Topico {
     public Topico(DatosRegistroTema datos) {
         this.titulo = datos.titulo();
         this.mensaje = datos.mensaje();
-        this.fechaCreacion = LocalDateTime.now();;
+        this.fechaCreacion = LocalDateTime.now();
+        ;
         this.status = true;
         this.autor = datos.autor();
         this.curso = datos.curso();
+    }
+
+    public void actualizarTopico(DatosActualizarTopico datosActualizarTopico) {
+        if (datosActualizarTopico.titulo() != null) {
+            this.titulo = datosActualizarTopico.titulo();
+        }
+        if (datosActualizarTopico.mensaje() != null) {
+            this.mensaje = datosActualizarTopico.mensaje();
+        }
+       /* if (datosActualizarTopico.fechaCreacion() != null) {
+            this.fechaCreacion = datosActualizarTopico.fechaCreacion();
+        }*/
+       /* if (datosActualizarTopico.status() != null) {
+            this.status = datosActualizarTopico.status();
+        }*/
+        if (datosActualizarTopico.autor() != null) {
+            this.autor = datosActualizarTopico.autor();
+        }
+        if (datosActualizarTopico.curso() != null) {
+            this.curso = datosActualizarTopico.curso();
+
         }
     }
 
+}
